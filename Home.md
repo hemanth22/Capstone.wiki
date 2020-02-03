@@ -35,9 +35,9 @@ If git is not installed => "Git is not installed on this System"
 For improving code readability, ensure you create modules on Puppet-Master, to accomplish this task.
 
 
-Architectural Advice:
+__Architectural Advice:__  
 
-Create 3 servers on AWS "t2.micro"
-Server 1 - should have Jenkins Master and Puppet Master Installed
-Server 2 - Testing Server, Jenkins Slave
-Server 3 - Prod Server, Jenkins Slave
+Create 3 servers on AWS "t2.micro"  
+Server 1 - should have Jenkins Master and Puppet Master Installed  
+Server 2 - Testing Server, Jenkins Slave  
+Server 3 - Prod Server, Jenkins Slave  
