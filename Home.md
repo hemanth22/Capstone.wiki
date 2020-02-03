@@ -2,9 +2,9 @@ Welcome to the Capstone wiki!
 
 __Project Requirements:__  
 
-You have been Hired Sr. Devops Engineer in Abode Softwares. 
-They want to implement Devops Lifecycle in their company. 
-You have been asked to implement this lifecycle as fast as possible.
+You have been Hired Sr. Devops Engineer in Abode Softwares.  
+They want to implement Devops Lifecycle in their company.  
+You have been asked to implement this lifecycle as fast as possible.  
 
 Abode Softwares is a product based company, their product is available on this github link.
 
