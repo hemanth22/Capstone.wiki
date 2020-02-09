@@ -43,6 +43,15 @@ Server 1 - should have Jenkins Master and Puppet Master Installed
 Server 2 - Testing Server, Jenkins Slave  
 Server 3 - Prod Server, Jenkins Slave  
 
-__Devops workflow__  
+## Configuring Environment
 
-![Image of github](https://raw.githubusercontent.com/hemanth22/Images/master/github.png) -> 
+1. To configure the environment as per architecture advice, download the below project using below command.
+
+__Project:__ https://github.com/hemanth22/ansible-role-intellipaat.git  
+
+__Command:__ `git clone https://github.com/hemanth22/ansible-role-intellipaat.git`  
+
+
+
+
+
