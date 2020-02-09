@@ -56,8 +56,19 @@ Server 3 - Prod Server, Jenkins Slave
 
 __Project:__ https://github.com/hemanth22/ansible-role-intellipaat.git  
 
-2. Configure the AWS EC2 __Access Key__ and __Secret Key__ in the travis CI as below.  
+2. Go to your AWS Account and create AWS Access Key and AWS Secret Key from Amazon IAM console.  
+
+3. Go to AWS account and create a keypair and download .pem file.  
+
+4. Configure the AWS EC2 __Access Key__ and __Secret Key__ in the travis CI as below.  
 
 ![Image of travisconfig](https://raw.githubusercontent.com/hemanth22/Images/master/travisconfig.png)
+
+5. Now go to ansible-role-intellipaat repository in your github account and modify below values in `defaults/main.yml` 
+
+keypair: hemanth __(add your ec2 keypair)__  
+security_group: sg-0fa454335a1f75b19 __(add security group id from ec2 console)__    
+vpc_subnet_id: subnet-05078fa4222866fef __(add vpc id from ec2 console)__  
+
 
 
