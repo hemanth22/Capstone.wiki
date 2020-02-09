@@ -42,3 +42,9 @@ Create 3 servers on AWS "t2.micro"
 Server 1 - should have Jenkins Master and Puppet Master Installed  
 Server 2 - Testing Server, Jenkins Slave  
 Server 3 - Prod Server, Jenkins Slave  
+
+__Devops workflow__  
+
+https://raw.githubusercontent.com/hemanth22/Images/master/github.png
+
+![Image of github](https://raw.githubusercontent.com/hemanth22/Images/master/github.png)
