@@ -266,8 +266,14 @@ The command "molecule test" exited with 0.
 Done. Your build exited with 0.
 ```
 
-3. After creating three ec2 instances, created a __Multibranch pipeline with defaults__ and give the capstone project link, it will automatically scans the capstone project and creates the jobs as below.  
+3. After creating three ec2 instances, created a __Multibranch pipeline with defaults__ and give the capstone project link, it will automatically scans the capstone project, it will creates and execute the jobs as below.  
 
 ![Image of Jenkins](https://raw.githubusercontent.com/hemanth22/Images/master/Jenkins.jpg)
 
-4.
+## Test case output.
+
+After committing the code, it will test the code using selenium headless web test.  
+
+![Image of testcase](https://raw.githubusercontent.com/hemanth22/Images/master/testcase.jpg)  
+
+
