@@ -64,7 +64,7 @@ __Project:__ https://github.com/hemanth22/ansible-role-intellipaat.git
 
 ![Image of travisconfig](https://raw.githubusercontent.com/hemanth22/Images/master/travisconfig.png)
 
-5. Now go to ansible-role-intellipaat repository in your github account and modify below values in `defaults/main.yml` 
+5. Now go to ansible-role-intellipaat repository in your github account and modify below values in `defaults/main.yml` and commit in your github repository.  
 
 keypair: hemanth __(add your ec2 keypair)__  
 security_group: sg-0fa454335a1f75b19 __(add security group id from ec2 console)__    
