@@ -272,8 +272,13 @@ Done. Your build exited with 0.
 
 ## Test case output.
 
-After committing the code, it will test the code using selenium headless web test.  
+As per Jenkinsfile pipeline code, it will test the code using selenium headless web test and display's output as below.  
 
 ![Image of testcase](https://raw.githubusercontent.com/hemanth22/Images/master/testcase.jpg)  
 
+## Deployed output in production server.  
+
+Below is the output of the website deployed in production server.  
+
+![Image of production webpage](https://raw.githubusercontent.com/hemanth22/Images/master/webpage.jpg)  
 
