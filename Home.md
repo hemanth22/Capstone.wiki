@@ -1,12 +1,12 @@
 Welcome to the Capstone wiki!  
 
 # Table of Content  
-## Project Requirements
-## Pre-requisite
-## Configuring Environment
-## Executing Devops Project
-## Test case output
-## Deployed output in production server
+### Project Requirements
+### Pre-requisite
+### Configuring Environment
+### Executing Devops Project
+### Test case output
+### Deployed output in production server
 
 ## Project Requirements:  
 
