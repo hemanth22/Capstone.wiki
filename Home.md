@@ -75,4 +75,12 @@ security_group: sg-0fa454335a1f75b19 __(add security group id from ec2 console)_
 vpc_subnet_id: subnet-05078fa4222866fef __(add vpc id from ec2 console)__  
 
 
-2. After committing above changes jenkins will start three instances as below.  
+2. After committing above changes, Travis CI will start three ec2 instances as shown in below link.  
+
+__Travis CI output:__ https://travis-ci.org/hemanth22/ansible-role-intellipaat/builds/638788265  
+
+3. After creating three ec2 instances, created a __Multibranch pipeline with defaults__ and give the capstone project link, it will automatically scans the capstone project and creates the jobs as below.  
+
+![Image of Jenkins](https://raw.githubusercontent.com/hemanth22/Images/master/Jenkins.jpg)
+
+4.
