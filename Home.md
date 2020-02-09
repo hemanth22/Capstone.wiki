@@ -45,6 +45,4 @@ Server 3 - Prod Server, Jenkins Slave
 
 __Devops workflow__  
 
-https://raw.githubusercontent.com/hemanth22/Images/master/github.png
-
-![Image of github](https://raw.githubusercontent.com/hemanth22/Images/master/github.png)
+![Image of github](https://raw.githubusercontent.com/hemanth22/Images/master/github.png) -> 
