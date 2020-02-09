@@ -56,7 +56,7 @@ Server 3 - Prod Server, Jenkins Slave
 
 __Project:__ https://github.com/hemanth22/ansible-role-intellipaat.git  
 
-2. Configure the AWS EC2 Access Key and Secret Key in the travis CI as below.  
+2. Configure the AWS EC2 __Access Key__ and __Secret Key__ in the travis CI as below.  
 
 ![Image of travisconfig](https://raw.githubusercontent.com/hemanth22/Images/master/travisconfig.png)
 
