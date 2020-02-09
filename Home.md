@@ -66,11 +66,13 @@ __Devops Project code:__ https://github.com/hemanth22/Capstone.git
 
 ![Image of travisconfig](https://raw.githubusercontent.com/hemanth22/Images/master/travisconfig.png)
 
-5. Now go to ansible-role-intellipaat repository in your github account and modify below values in `defaults/main.yml` and commit in your github repository.  
+## Executing Devops Project  
+
+1. Now go to ansible-role-intellipaat repository in your github account and modify below values in `defaults/main.yml` and commit in your github repository.  
 
 keypair: hemanth __(add your ec2 keypair)__  
 security_group: sg-0fa454335a1f75b19 __(add security group id from ec2 console)__    
 vpc_subnet_id: subnet-05078fa4222866fef __(add vpc id from ec2 console)__  
 
 
-
+2. After committing above changes jenkins will start three instances as below.  
