@@ -52,9 +52,11 @@ Server 3 - Prod Server, Jenkins Slave
 
 ## Configuring Environment  
 
-1. To configure the environment as per architecture advice, login to github and fork below project.  
+1. To configure the environment as per architecture advice, login to github and fork below projects.  
 
-__Project:__ https://github.com/hemanth22/ansible-role-intellipaat.git  
+__Environment Project:__ https://github.com/hemanth22/ansible-role-intellipaat.git  
+
+__Devops Project code:__ https://github.com/hemanth22/Capstone.git
 
 2. Go to your AWS Account and create AWS Access Key and AWS Secret Key from Amazon IAM console.  
 
