@@ -1,6 +1,6 @@
 Welcome to the Capstone wiki!
 
-__Project Requirements:__  
+## Project Requirements:  
 
 You have been Hired Sr. Devops Engineer in Abode Softwares.  
 They want to implement Devops Lifecycle in their company.  
@@ -43,13 +43,21 @@ Server 1 - should have Jenkins Master and Puppet Master Installed
 Server 2 - Testing Server, Jenkins Slave  
 Server 3 - Prod Server, Jenkins Slave  
 
-## Configuring Environment
+## Pre-requisite
 
-1. To configure the environment as per architecture advice, download the below project using below command.
+- [x] Github Account
+- [x] Travis CI account
+- [x] AWS Account
+- [x] AWS access_key and secret_key
+
+## Configuring Environment  
+
+1. To configure the environment as per architecture advice, login to github and fork below project.  
 
 __Project:__ https://github.com/hemanth22/ansible-role-intellipaat.git  
 
-__Command:__ `git clone https://github.com/hemanth22/ansible-role-intellipaat.git`  
+2. 
+
 
 
 
