@@ -77,7 +77,194 @@ vpc_subnet_id: subnet-05078fa4222866fef __(add vpc id from ec2 console)__
 
 2. After committing above changes, Travis CI will start three ec2 instances as shown in below link.  
 
-__Travis CI output:__ https://travis-ci.org/hemanth22/ansible-role-intellipaat/builds/638788265  
+```yaml
+ Remove log  Raw log
+0.00s0.13s0.06s
+worker_info
+Worker information
+0.13s0.00s0.01s0.00s0.01s
+system_info
+Build system information
+0.04s0.00s0.42s0.18s0.05s0.00s0.04s0.00s0.01s0.01s0.01s0.01s0.01s0.00s0.00s0.02s0.00s0.01s0.27s0.00s0.00s0.00s0.01s0.00s0.09s0.00s0.73s0.00s0.09s6.03s0.00s2.25s0.00s2.09s
+docker_mtu
+resolvconf
+services
+3.01s$ sudo systemctl start docker
+git.checkout
+0.48s$ git clone --depth=50 --branch=master https://github.com/hemanth22/ansible-role-intellipaat.git hemanth22/ansible-role-intellipaat
+0.01s
+Setting environment variables from repository settings
+$ export TicketApi=[secure]
+$ export access_key=[secure]
+$ export secret_key=[secure]
+Setting environment variables from .travis.yml
+$ export ROLE_NAME=intellipaat
+$ export MOLECULE_DISTRO=centos7
+0.01s$ source ~/virtualenv/python3.6/bin/activate
+$ python --version
+Python 3.6.7
+$ pip --version
+pip 19.0.3 from /home/travis/virtualenv/python3.6.7/lib/python3.6/site-packages/pip (python 3.6)
+install
+39.62s$ pip install molecule docker
+before_script.1
+0.00s$ cd ../
+before_script.2
+0.00s$ mv ansible-role-$ROLE_NAME hemanth22.$ROLE_NAME
+before_script.3
+0.00s$ cd hemanth22.$ROLE_NAME
+132.00s$ molecule test
+--> Validating schema /home/travis/build/hemanth22/hemanth22.intellipaat/molecule/default/molecule.yml.
+Validation completed successfully.
+--> Test matrix
+    
+└── default
+    ├── lint
+    ├── destroy
+    ├── syntax
+    ├── create
+    ├── converge
+    ├── verify
+    └── destroy
+    
+--> Scenario: 'default'
+--> Action: 'lint'
+--> Executing Yamllint on files found in /home/travis/build/hemanth22/hemanth22.intellipaat/...
+Lint completed successfully.
+--> Executing Flake8 on files found in /home/travis/build/hemanth22/hemanth22.intellipaat/molecule/default/tests/...
+Lint completed successfully.
+--> Executing Ansible Lint on /home/travis/build/hemanth22/hemanth22.intellipaat/molecule/default/playbook.yml...
+Lint completed successfully.
+--> Scenario: 'default'
+--> Action: 'destroy'
+--> Sanity checks: 'docker'
+    
+    PLAY [Destroy] *****************************************************************
+    
+    TASK [Destroy molecule instance(s)] ********************************************
+    changed: [localhost] => (item=instance)
+    
+    TASK [Wait for instance(s) deletion to complete] *******************************
+    ok: [localhost] => (item=None)
+    ok: [localhost]
+    
+    TASK [Delete docker network(s)] ************************************************
+    
+    PLAY RECAP *********************************************************************
+    localhost                  : ok=2    changed=1    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0
+    
+--> Scenario: 'default'
+--> Action: 'syntax'
+--> Sanity checks: 'docker'
+    
+    playbook: /home/travis/build/hemanth22/hemanth22.intellipaat/molecule/default/playbook.yml
+--> Scenario: 'default'
+--> Action: 'create'
+    
+    PLAY [Create] ******************************************************************
+    
+    TASK [Log into a Docker registry] **********************************************
+    skipping: [localhost] => (item=None) 
+    
+    TASK [Create Dockerfiles from image names] *************************************
+    skipping: [localhost] => (item=None) 
+    
+    TASK [Determine which docker image info module to use] *************************
+    ok: [localhost]
+    
+    TASK [Discover local Docker images] ********************************************
+    ok: [localhost] => (item=None)
+    ok: [localhost]
+    
+    TASK [Build an Ansible compatible image (new)] *********************************
+    skipping: [localhost] => (item=molecule_local/geerlingguy/docker-centos7-ansible:latest) 
+    
+    TASK [Build an Ansible compatible image (old)] *********************************
+    skipping: [localhost] => (item=molecule_local/geerlingguy/docker-centos7-ansible:latest) 
+    
+    TASK [Create docker network(s)] ************************************************
+    
+    TASK [Determine the CMD directives] ********************************************
+    ok: [localhost] => (item=None)
+    ok: [localhost]
+    
+    TASK [Create molecule instance(s)] *********************************************
+    changed: [localhost] => (item=instance)
+    
+    TASK [Wait for instance(s) creation to complete] *******************************
+    FAILED - RETRYING: Wait for instance(s) creation to complete (300 retries left).
+    FAILED - RETRYING: Wait for instance(s) creation to complete (299 retries left).
+    FAILED - RETRYING: Wait for instance(s) creation to complete (298 retries left).
+    changed: [localhost] => (item=None)
+    changed: [localhost]
+    
+    PLAY RECAP *********************************************************************
+    localhost                  : ok=5    changed=2    unreachable=0    failed=0    skipped=5    rescued=0    ignored=0
+    
+--> Scenario: 'default'
+--> Action: 'converge'
+    
+    PLAY [Converge] ****************************************************************
+    
+    TASK [hemanth22.intellipaat : Installing boto.] ********************************
+    changed: [instance]
+    
+    TASK [hemanth22.intellipaat : Launch instance of jenkins and puppet] ***********
+    changed: [instance]
+    
+    TASK [hemanth22.intellipaat : Add new instance to host group] ******************
+    changed: [instance] => (item={'kernel': None, 'ebs_optimized': False, 'root_device_type': 'ebs', 'private_dns_name': 'ip-10-0-5-7.us-west-2.compute.internal', 'public_ip': '34.211.180.85', 'private_ip': '10.0.5.7', 'id': 'i-055734da0b45fccd6', 'block_device_mapping': {'/dev/sda1': {'status': 'attached', 'delete_on_termination': True, 'volume_id': 'vol-05cf77a67e6ef1754'}}, 'state': 'running', 'virtualization_type': 'hvm', 'root_device_name': '/dev/sda1', 'ramdisk': None, 'tags': {'Environment': 'Production', 'Name': 'Master'}, 'key_name': 'hemanth', 'image_id': 'ami-01ed306a12b7d1c96', 'tenancy': 'default', 'groups': {'sg-0fa454335a1f75b19': 'allports'}, 'public_dns_name': 'ec2-34-211-180-85.us-west-2.compute.amazonaws.com', 'state_code': 16, 'placement': 'us-west-2a', 'ami_launch_index': '0', 'dns_name': 'ec2-34-211-180-85.us-west-2.compute.amazonaws.com', 'region': 'us-west-2', 'launch_time': '2020-01-18T10:43:29.000Z', 'instance_type': 't2.micro', 'architecture': 'x86_64', 'hypervisor': 'xen'})
+    
+    TASK [hemanth22.intellipaat : Launch prod server instance] *********************
+    changed: [instance]
+    
+    TASK [hemanth22.intellipaat : Add new instance to host group] ******************
+    changed: [instance] => (item={'kernel': None, 'ebs_optimized': False, 'root_device_type': 'ebs', 'private_dns_name': 'ip-10-0-5-100.us-west-2.compute.internal', 'public_ip': '34.219.56.90', 'private_ip': '10.0.5.100', 'id': 'i-0ac3aab492ff6b92a', 'block_device_mapping': {'/dev/sda1': {'status': 'attached', 'delete_on_termination': True, 'volume_id': 'vol-0bc0f9621ad4f0385'}}, 'state': 'running', 'virtualization_type': 'hvm', 'root_device_name': '/dev/sda1', 'ramdisk': None, 'tags': {'Environment': 'Production', 'Name': 'puppet-agent-prod'}, 'key_name': 'hemanth', 'image_id': 'ami-01ed306a12b7d1c96', 'tenancy': 'default', 'groups': {'sg-0fa454335a1f75b19': 'allports'}, 'public_dns_name': 'ec2-34-219-56-90.us-west-2.compute.amazonaws.com', 'state_code': 16, 'placement': 'us-west-2a', 'ami_launch_index': '0', 'dns_name': 'ec2-34-219-56-90.us-west-2.compute.amazonaws.com', 'region': 'us-west-2', 'launch_time': '2020-01-18T10:43:59.000Z', 'instance_type': 't2.micro', 'architecture': 'x86_64', 'hypervisor': 'xen'})
+    
+    TASK [hemanth22.intellipaat : Launch test server instance] *********************
+    changed: [instance]
+    
+    TASK [hemanth22.intellipaat : Add new instance to host group] ******************
+    changed: [instance] => (item={'kernel': None, 'ebs_optimized': False, 'root_device_type': 'ebs', 'private_dns_name': 'ip-10-0-5-29.us-west-2.compute.internal', 'public_ip': '34.221.222.213', 'private_ip': '10.0.5.29', 'id': 'i-026a5a9bd17fd28ed', 'block_device_mapping': {'/dev/sda1': {'status': 'attached', 'delete_on_termination': True, 'volume_id': 'vol-0a43b417d1a952a81'}}, 'state': 'running', 'virtualization_type': 'hvm', 'root_device_name': '/dev/sda1', 'ramdisk': None, 'tags': {'Environment': 'Development', 'Name': 'puppet-agent-test'}, 'key_name': 'hemanth', 'image_id': 'ami-01ed306a12b7d1c96', 'tenancy': 'default', 'groups': {'sg-0fa454335a1f75b19': 'allports'}, 'public_dns_name': 'ec2-34-221-222-213.us-west-2.compute.amazonaws.com', 'state_code': 16, 'placement': 'us-west-2a', 'ami_launch_index': '0', 'dns_name': 'ec2-34-221-222-213.us-west-2.compute.amazonaws.com', 'region': 'us-west-2', 'launch_time': '2020-01-18T10:44:34.000Z', 'instance_type': 't2.micro', 'architecture': 'x86_64', 'hypervisor': 'xen'})
+    
+    PLAY RECAP *********************************************************************
+    instance                   : ok=7    changed=7    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+    
+--> Scenario: 'default'
+--> Action: 'verify'
+--> Executing Testinfra tests found in /home/travis/build/hemanth22/hemanth22.intellipaat/molecule/default/tests/...
+    ============================= test session starts ==============================
+    platform linux -- Python 3.6.7, pytest-4.3.1, py-1.7.0, pluggy-0.8.0
+    rootdir: /home/travis/build/hemanth22/hemanth22.intellipaat/molecule/default, inifile:
+    plugins: testinfra-3.4.0
+collected 1 item                                                               
+    
+    tests/test_default.py .                                                  [100%]
+    
+    =========================== 1 passed in 1.37 seconds ===========================
+Verifier completed successfully.
+--> Scenario: 'default'
+--> Action: 'destroy'
+    
+    PLAY [Destroy] *****************************************************************
+    
+    TASK [Destroy molecule instance(s)] ********************************************
+    changed: [localhost] => (item=instance)
+    
+    TASK [Wait for instance(s) deletion to complete] *******************************
+    FAILED - RETRYING: Wait for instance(s) deletion to complete (300 retries left).
+    changed: [localhost] => (item=None)
+    changed: [localhost]
+    
+    TASK [Delete docker network(s)] ************************************************
+    
+    PLAY RECAP *********************************************************************
+    localhost                  : ok=2    changed=2    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0
+    
+--> Pruning extra files from scenario ephemeral directory
+The command "molecule test" exited with 0.
+Done. Your build exited with 0.
+```
 
 3. After creating three ec2 instances, created a __Multibranch pipeline with defaults__ and give the capstone project link, it will automatically scans the capstone project and creates the jobs as below.  
 
