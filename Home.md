@@ -277,7 +277,7 @@ Done. Your build exited with 0.
 3. Now configure the ip address in /etc/hosts for puppet requirement using below command and test the puppet ip address with ping.  
 
 ```
-echo "10.0.5.58 puppet" >> /etc/hosts
+echo "10.0.5.7 puppet" >> /etc/hosts
 ping puppet -c 5
 ```
 
@@ -308,8 +308,8 @@ puppet parser validate manifests/init.pp
 ```
 puppetserver ca list
 
-puppetserver ca sign --certname ip-10-0-5-52.us-west-2.compute.internal
-puppetserver ca sign --certname ip-10-0-5-68.us-west-2.compute.internal
+puppetserver ca sign --certname ip-10-0-5-100.us-west-2.compute.internal
+puppetserver ca sign --certname ip-10-0-5-29.us-west-2.compute.internal
 ```
 It will be sign the signature in the puppetserver as below.  
 
@@ -317,8 +317,8 @@ It will be sign the signature in the puppetserver as below.
 # puppetserver ca list --all
 Signed Certificates:
     puppet                                    (SHA256)  7B:B8:9A:F4:74:D2:60:31:7E:3E:6E:A9:A3:EE:39:E0:6D:1A:1B:D0:6F:75:3D:B6:F6:92:FD:A3:41:97:DC:AA	alt names: ["DNS:puppet", "DNS:puppet"]
-    ip-10-0-5-52.us-west-2.compute.internal   (SHA256)  3A:E5:F4:12:CF:12:7E:87:DC:E5:CF:97:B0:C6:E7:C4:DC:69:55:B9:6F:FA:ED:5E:8B:14:F3:37:09:D8:84:EB
-    ip-10-0-5-68.us-west-2.compute.internal   (SHA256)  DE:CE:9C:35:C5:16:38:32:C5:E8:6C:1C:0E:D9:CA:79:C4:8B:CC:D2:7C:72:3F:E6:86:3C:A8:59:F1:51:E7:66
+    ip-10-0-5-100.us-west-2.compute.internal   (SHA256)  3A:E5:F4:12:CF:12:7E:87:DC:E5:CF:97:B0:C6:E7:C4:DC:69:55:B9:6F:FA:ED:5E:8B:14:F3:37:09:D8:84:EB
+    ip-10-0-5-29.us-west-2.compute.internal   (SHA256)  DE:CE:9C:35:C5:16:38:32:C5:E8:6C:1C:0E:D9:CA:79:C4:8B:CC:D2:7C:72:3F:E6:86:3C:A8:59:F1:51:E7:66
 ```
 8. Now go to production manifests directions in puppetserver and add site.pp code.
 
@@ -326,10 +326,10 @@ Signed Certificates:
 
 vim site.pp
 ```
-node ip-10-0-5-52 {
+node ip-10-0-5-100 {
   include git
 }
-node ip-10-0-5-68 {
+node ip-10-0-5-29 {
   include git
 }
 ```
