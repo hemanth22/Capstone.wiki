@@ -61,7 +61,7 @@ Server 3 - Prod Server, Jenkins Slave
 
 ## Configuring Environment  
 
-1. To configure the environment as per architecture advice, login to github and fork below projects.  
+1. To configure the environment as per architecture advice, i have created a ansible-role-intellipaat project using ansible.  
 
 __Environment Project:__ https://github.com/hemanth22/ansible-role-intellipaat.git  
 
@@ -274,8 +274,9 @@ Verifier completed successfully.
 The command "molecule test" exited with 0.
 Done. Your build exited with 0.
 ```
+3. First stop the jenkins using command `systemctl stop jenkins`, and start the puppet server `systemctl start puppet`  
 
-3. After creating three ec2 instances, created a __Multibranch pipeline with defaults__ and give the capstone project link, it will automatically scans the capstone project, it will creates and execute the jobs as below.  
+4. After creating three ec2 instances, created a __Multibranch pipeline with defaults__ and give the capstone project link, it will automatically scans the capstone project, it will creates and execute the jobs as below.  
 
 ![Image of Jenkins](https://raw.githubusercontent.com/hemanth22/Images/master/Jenkins.jpg)
 
