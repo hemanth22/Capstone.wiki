@@ -281,7 +281,7 @@ echo "10.0.5.58 puppet" >> /etc/hosts
 ping puppet -c 5
 ```
 
-4. Now stop the jenkins using command `systemctl stop jenkins`, and start the puppet server `systemctl start puppetserver` and configure the puppet module using below commands.  
+4. Now stop the jenkins using command `systemctl stop jenkins`, and start the puppet server using command `systemctl start puppetserver` and configure the puppet module using below commands.  
 
 ```
 cd /etc/puppetlabs/code/environments/production/modules
@@ -295,8 +295,6 @@ wget -O init.pp https://gist.github.com/hemanth22/ddbb6f9e8e6cce155a11e90c8208f4
 cd /etc/puppetlabs/code/environments/production/modules/git
 
 puppet parser validate manifests/init.pp
-
-cd /etc/puppetlabs/code/environments/production/manifests
 ```  
 
 5. Now login to test and prod instance using ssh and start the puppet agent using command `systemctl start puppet`.  
