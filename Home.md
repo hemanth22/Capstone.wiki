@@ -274,9 +274,81 @@ Verifier completed successfully.
 The command "molecule test" exited with 0.
 Done. Your build exited with 0.
 ```
-3. First stop the jenkins using command `systemctl stop jenkins`, and start the puppet server `systemctl start puppet`  
+3. Now configure the ip address in /etc/hosts for puppet requirement using below command and test the puppet ip address with ping.  
 
-4. After creating three ec2 instances, created a __Multibranch pipeline with defaults__ and give the capstone project link, it will automatically scans the capstone project, it will creates and execute the jobs as below.  
+```
+echo "10.0.5.58 puppet" >> /etc/hosts
+ping puppet -c 5
+```
+
+4. Now stop the jenkins using command `systemctl stop jenkins`, and start the puppet server `systemctl start puppetserver` and configure the puppet module using below commands.  
+
+```
+cd /etc/puppetlabs/code/environments/production/modules
+
+pdk new module abc-git
+
+cd /etc/puppetlabs/code/environments/production/modules/git/manifests
+
+wget -O init.pp https://gist.github.com/hemanth22/ddbb6f9e8e6cce155a11e90c8208f422/raw
+
+cd /etc/puppetlabs/code/environments/production/modules/git
+
+puppet parser validate manifests/init.pp
+
+cd /etc/puppetlabs/code/environments/production/manifests
+```  
+
+5. Now login to test and prod instance using ssh and start the puppet agent using command `systemctl start puppet`.  
+
+6. In the test and prod instance execute below command to send the signed fingerprint to puppet server.  
+
+`puppet agent --fingerprint`
+
+7. Now login to jenkins and puppetserver hosted instance and execute below commands to check and allow the signed fingerprint.  
+
+```
+puppetserver ca list
+
+puppetserver ca sign --certname ip-10-0-5-52.us-west-2.compute.internal
+puppetserver ca sign --certname ip-10-0-5-68.us-west-2.compute.internal
+```
+It will be sign the signature in the puppetserver as below.  
+
+```
+# puppetserver ca list --all
+Signed Certificates:
+    puppet                                    (SHA256)  7B:B8:9A:F4:74:D2:60:31:7E:3E:6E:A9:A3:EE:39:E0:6D:1A:1B:D0:6F:75:3D:B6:F6:92:FD:A3:41:97:DC:AA	alt names: ["DNS:puppet", "DNS:puppet"]
+    ip-10-0-5-52.us-west-2.compute.internal   (SHA256)  3A:E5:F4:12:CF:12:7E:87:DC:E5:CF:97:B0:C6:E7:C4:DC:69:55:B9:6F:FA:ED:5E:8B:14:F3:37:09:D8:84:EB
+    ip-10-0-5-68.us-west-2.compute.internal   (SHA256)  DE:CE:9C:35:C5:16:38:32:C5:E8:6C:1C:0E:D9:CA:79:C4:8B:CC:D2:7C:72:3F:E6:86:3C:A8:59:F1:51:E7:66
+```
+8. Now go to production manifests directions in puppetserver and add site.pp code.
+
+`cd /etc/puppetlabs/code/environments/production/manifests`
+
+vim site.pp
+```
+node ip-10-0-5-52 {
+  include git
+}
+node ip-10-0-5-68 {
+  include git
+}
+```
+
+
+9. Now execute below command in test and prod instances to automatically provision or check the availability of required provision to test and prod instances.
+
+`puppet agent -t`
+
+10. After completing provising, stop the puppet server using below command.  
+`systemctl stop puppetserver` 
+
+and start the jenkins server using below command.  
+
+`systemctl start jenkins`  
+
+11. Now create a __Multibranch pipeline with defaults__ job in jenkins and give the capstone project link, it will automatically scans the capstone project, it will creates and execute the jobs as below.  
 
 ![Image of Jenkins](https://raw.githubusercontent.com/hemanth22/Images/master/Jenkins.jpg)
 
