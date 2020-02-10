@@ -2,14 +2,14 @@ Welcome to the Capstone wiki!
 
 # Table of Content  
 
-- [Project Requirements](#Project-Requirements)
+- [Project Requirement](#Project-Requirement)
 - [Pre-requisite](#Pre-requisite)
 - [Configuring Environment](#Configuring-Environment)
 - [Executing Devops Project](#Executing-Devops-Project)
   * [Test case output](#Test-case-output)
   * [Deployed output in production server](#Deployed-output-in-production-server)
 
-## Project Requirements:  
+## Project Requirement:  
 
 You have been Hired Sr. Devops Engineer in Abode Softwares.  
 They want to implement Devops Lifecycle in their company.  
