@@ -1,1 +1,0 @@
-![](https://raw.githubusercontent.com/hemanth22/Images/master/devops.png)
