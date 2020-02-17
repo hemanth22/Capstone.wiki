@@ -1,5 +1,5 @@
 ![alt-text](https://raw.githubusercontent.com/hemanth22/Images/master/github.png "Github")  
-![alt-text](https://raw.githubusercontent.com/hemanth22/Images/master/jenkins.png?v=4&s=50)  
-![alt-text](https://github.com/hemanth22/Images/blob/master/docker.png "Docker")  
+![alt-text](https://raw.githubusercontent.com/hemanth22/Images/master/jenkins.png?v=2&s=50)  
+![alt-text](https://github.com/hemanth22/Images/blob/master/docker.png?v=2&s=50)  
 ![alt-text](https://raw.githubusercontent.com/hemanth22/Images/master/selenium-logo.png)  
 ![alt-text](https://raw.githubusercontent.com/hemanth22/Images/master/ansible.png)
